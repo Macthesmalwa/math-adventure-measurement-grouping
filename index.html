@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(233%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(263%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#147b1e">
+<meta name="description" content="Math Adventure: Measurement &amp; Grouping | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/math-adventure-measurement-grouping/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adventure: Measurement &amp; Grouping">
+<meta property="og:title" content="Math Adventure: Measurement &amp; Grouping">
+<meta property="og:description" content="Math Adventure: Measurement &amp; Grouping | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/math-adventure-measurement-grouping/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fmath-adventure-measurement-grouping%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Math Adventure: Measurement &amp; Grouping">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Math Adventure: Measurement &amp; Grouping">
+<meta name="twitter:description" content="Math Adventure: Measurement &amp; Grouping | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fmath-adventure-measurement-grouping%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Math Adventure: Measurement &amp; Grouping">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Adventure: Measurement & Grouping</title>
+  <style>
+    :root {
+      --bg1: #ff9a9e;
+      --bg2: #fecfef;
+      --bg3: #a1c4fd;
+      --bg4: #c2e9fb;
+      --card: #ffffff;
+      --primary: #ff6b6b;
+      --secondary: #4ecdc4;
+      --accent: #ffe66d;
+      --purple: #6c5ce7;
+      --green: #2ecc71;
+      --dark: #2d3436;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+      background-size: 300% 300%;
+      animation: gradientBG 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      color: var(--dark);
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .game-wrapper {
+      width: 100%;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      border: 6px solid #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+      color: white;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sound-btn {
+      background: var(--accent);
+      color: var(--dark);
+      border: none;
+      border-radius: 50px;
+      padding: 7px 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d4b92a;
+      transition: transform 0.1s;
+    }
+
+    .sound-btn:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #dfe6e9;
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00b894, #55efc4);
+      transition: width 0.5s ease;
+    }
+
+    .screen {
+      padding: 28px 24px;
+      text-align: center;
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--purple);
+      margin: 0 0 10px;
+      text-shadow: 2px 2px 0px #ffeaa7;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #e17055;
+      margin: 0 0 12px;
+    }
+
+    .story-box {
+      background: #fff9db;
+      border: 3px dashed #fcc419;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 15px auto 22px;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      max-width: 660px;
+    }
+
+    .visual-stage {
+      background: #f1f8ff;
+      border: 3px solid #74b9ff;
+      border-radius: 20px;
+      padding: 18px;
+      margin: 16px auto;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .option-card {
+      background: white;
+      border: 4px solid #74b9ff;
+      border-radius: 20px;
+      padding: 16px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 0 #74b9ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: bold;
+    }
+
+    .option-card:hover {
+      transform: translateY(-4px);
+      background: #f0f9ff;
+    }
+
+    .option-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #74b9ff;
+    }
+
+    .option-card.correct {
+      background: #d4edda;
+      border-color: #2ecc71;
+      box-shadow: 0 6px 0 #2ecc71;
+      animation: bounce 0.5s;
+    }
+
+    .option-card.wrong {
+      background: #f8d7da;
+      border-color: #ff6b6b;
+      box-shadow: 0 6px 0 #ff6b6b;
+      animation: shake 0.4s;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .big-btn {
+      background: linear-gradient(180deg, #ff7675, #d63031);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 36px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #b71540;
+      margin-top: 15px;
+      transition: transform 0.1s;
+    }
+
+    .big-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #b71540;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Custom Visual Elements for Levels */
+    .handspan-bar {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hand-unit {
+      background: #ffeaa7;
+      border: 2px solid #fdcb6e;
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 1.1rem;
+    }
+
+    .blocks-stack {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      height: 170px;
+      padding-top: 15px;
+    }
+    .tower {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+    }
+    .block {
+      width: 34px;
+      height: 15px;
+      border: 1.5px solid rgba(0,0,0,0.25);
+      border-radius: 3px;
+    }
+
+    .seesaw-box {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+    .plank {
+      height: 12px;
+      background: #e17055;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 15px;
+      margin-top: 35px;
+      position: relative;
+    }
+    .plank-items {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 10px;
+      margin-bottom: -36px;
+      font-size: 1.8rem;
+    }
+    .fulcrum {
+      width: 0;
+      height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-bottom: 32px solid #636e72;
+      margin: 0 auto;
+    }
+
+    .group-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .group-card {
+      background: #ffffff;
+      border: 3px dashed #6c5ce7;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 1.5rem;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 11px;
+      height: 11px;
+      top: -15px;
+      z-index: 999;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-wrapper">
+  <div class="top-bar">
+    <div class="badge">🌟 Level: <span id="level-num">1</span> / 8</div>
+    <div class="badge">🏆 Stars: <span id="score-num">0</span></div>
+    <button class="sound-btn" id="toggle-sound" onclick="toggleAudio()">🔊 Sound & Voice: ON</button>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-bar"></div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="start-screen">
+    <div style="font-size: 4rem;">👑🦒🍉🍋🚗</div>
+    <h1>Rani's Gift & Math Adventure!</h1>
+    <div class="story-box">
+      Welcome, Junior Mathematician! Help Raja Jagdeep, Rani, and Raghu solve <b>8 fun levels</b> of measuring length, stacking blocks, weighing fruits, making Nimbu Pani, and counting wheels!
+    </div>
+    <button class="big-btn" onclick="startGame()">▶ Start Adventure!</button>
+  </div>
+
+  <!-- GAMEPLAY SCREEN -->
+  <div class="screen" id="game-screen">
+    <h2 id="level-title">Level Title</h2>
+    <div class="story-box" id="level-question">Question text goes here...</div>
+    <div class="visual-stage" id="visual-stage"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-banner" id="feedback-banner"></div>
+  </div>
+
+  <!-- VICTORY SCREEN -->
+  <div class="screen" id="end-screen">
+    <div style="font-size: 4.5rem;">🎉🏆👑🎊</div>
+    <h1>Superstar Champion!</h1>
+    <div class="story-box">
+      You completed all 8 Math Adventure levels and earned <b id="final-score">0</b> Stars! Raja Jagdeep, Rani, and Raghu are super proud of you!
+    </div>
+    <button class="big-btn" onclick="restartGame()">🔄 Play Again</button>
+  </div>
+</div>
+
+<script>
+  // Audio & Speech Engine
+  let soundEnabled = true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  const compliments = [
+    "Awesome job! You are a math genius!",
+    "Fantastic! You nailed it!",
+    "Superb! Keep shining bright!",
+    "Brilliant work! Raja Jagdeep is impressed!",
+    "Way to go, superstar!",
+    "Marvelous! Your brain is super sharp!",
+    "Incredible! You solved it like a pro!",
+    "Hooray! That is completely right!"
+  ];
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function toggleAudio() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('toggle-sound');
+    btn.textContent = soundEnabled ? "🔊 Sound & Voice: ON" : "🔇 Sound & Voice: OFF";
+    if (!soundEnabled && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    initAudio();
+    const now = audioCtx.currentTime;
+
+    if (type === 'click') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (type === 'correct') {
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+        gain.gain.setValueAtTime(0.22, now + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.09);
+        osc.stop(now + i * 0.09 + 0.3);
+      });
+    } else if (type === 'wrong') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(140, now + 0.35);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    } else if (type === 'win') {
+      const fanfare = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      fanfare.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.13);
+        gain.gain.setValueAtTime(0.25, now + i * 0.13);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.13);
+        osc.stop(now + i * 0.13 + 0.4);
+      });
+    }
+  }
+
+  function speakText(text) {
+    if (!soundEnabled || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 1.02;
+    utter.pitch = 1.25;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Levels Data inspired by the textbook pages
+  const levels = [
+    {
+      title: "Level 1: Rani's Gift (Handspans)",
+      question: "Raja Jagdeep asked for a bed <b>10 handspans</b> long, but the carpenter's big hands made it only <b>8 handspans</b> long! Why was the bed shorter?",
+      renderVisual: () => `
+        <div style="font-size:1.1rem; font-weight:bold; color:#6c5ce7;">🛏️ Carpenter's Bed = 8 Big Handspans</div>
+        <div class="handspan-bar">${'🖐️'.repeat(8).split('').filter(Boolean).map(() => `<span class="hand-unit">🖐️</span>`).join('')}</div>
+        <div style="font-size:0.95rem; color:#636e72;">Different people have different hand sizes!</div>
+      `,
+      options: [
+        { text: "Carpenter's hands were bigger than the Raja's", icon: "🖐️", correct: true },
+        { text: "The wood shrank in the rain", icon: "🌧️", correct: false },
+        { text: "8 is bigger than 10", icon: "🔢", correct: false }
+      ]
+    },
+    {
+      title: "Level 2: How Many Blocks Tall?",
+      question: "Look at the colorful stacked blocks! How many blocks tall is the <b>Giraffe</b> compared to the Camel (7 blocks)?",
+      renderVisual: () => {
+        const colors = ['#ff7675','#74b9ff','#55efc4','#ffeaa7','#a29bfe','#fd79a8','#fab1a0','#00cec9','#fdcb6e'];
+        const makeTower = (count, emoji, label) => {
+          let blocks = '';
+          for(let i=0; i<count; i++) {
+            blocks += `<div class="block" style="background:${colors[i % colors.length]}"></div>`;
+          }
+          return `<div class="tower"><div style="margin-top:6px; font-weight:bold;">${label}</div>${blocks}<div style="font-size:1.8rem;">${emoji}</div></div>`;
+        };
+        return `<div class="blocks-stack">
+          ${makeTower(2, '🐒', 'Monkey (2)')}
+          ${makeTower(6, '🐘', 'Elephant (6)')}
+          ${makeTower(7, '🐪', 'Camel (7)')}
+          ${makeTower(9, '🦒', 'Giraffe (?)')}
+        </div>`;
+      },
+      options: [
+        { text: "9 blocks tall", icon: "🦒", correct: true },
+        { text: "5 blocks tall", icon: "🧱", correct: false },
+        { text: "12 blocks tall", icon: "📏", correct: false }
+      ]
+    },
+    {
+      title: "Level 3: Pumpkin's Chaupal (Lightest)",
+      question: "All the vegetables are chatting under the tree! Which one is the <b>LIGHTEST</b> of all?",
+      renderVisual: () => `
+        <div style="font-size: 2.3rem; letter-spacing: 8px;">
+          🎃 🍉 🥔 🥕 🫑 🌶️
+        </div>
+        <div style="font-size:1rem; color:#2d3436;">Compare their weights in your mind!</div>
+      `,
+      options: [
+        { text: "Green Chilli", icon: "🌶️", correct: true },
+        { text: "Big Pumpkin", icon: "🎃", correct: false },
+        { text: "Watermelon", icon: "🍉", correct: false }
+      ]
+    },
+    {
+      title: "Level 4: Heavy or Light?",
+      question: "Pick the <b>HEAVIEST</b> item among these school & home objects!",
+      renderVisual: () => `
+        <div style="font-size: 2.5rem; display:flex; gap:25px;">
+          <span>✏️ Pencil</span>
+          <span>📓 Notebook</span>
+          <span>🎒 Full School Bag</span>
+        </div>
+      `,
+      options: [
+        { text: "Full School Bag", icon: "🎒", correct: true },
+        { text: "Pencil", icon: "✏️", correct: false },
+        { text: "Feather", icon: "🪶", correct: false }
+      ]
+    },
+    {
+      title: "Level 5: Fruits on the See-Saw!",
+      question: "<b>6 Mangoes</b> balance 1 Watermelon. If <b>1 Coconut = 2 Mangoes</b>, how many Coconuts will balance the Watermelon?",
+      renderVisual: () => `
+        <div class="seesaw-box">
+          <div class="plank-items">
+            <span>🍉</span>
+            <span>🥭🥭🥭🥭🥭🥭</span>
+          </div>
+          <div class="plank"></div>
+          <div class="fulcrum"></div>
+          <div style="margin-top:8px; font-weight:bold; color:#0984e3;">Hint: 🥥 = 🥭🥭 (Divide 6 by 2!)</div>
+        </div>
+      `,
+      options: [
+        { text: "3 Coconuts", icon: "🥥🥥🥥", correct: true },
+        { text: "6 Coconuts", icon: "🥥", correct: false },
+        { text: "2 Coconuts", icon: "🥥🥥", correct: false }
+      ]
+    },
+    {
+      title: "Level 6: Let's Make Nimbu Pani!",
+      question: "1 glass of Nimbu Pani needs <b>2 spoons of lemon juice</b>. Raghu is making <b>3 glasses</b> for himself and his friends. How many spoons of lemon juice does he need?",
+      renderVisual: () => `
+        <div class="group-row">
+          <div class="group-card">🥛 Glass 1<br>🍋🍋</div>
+          <div class="group-card">🥛 Glass 2<br>🍋🍋</div>
+          <div class="group-card">🥛 Glass 3<br>🍋🍋</div>
+        </div>
+      `,
+      options: [
+        { text: "6 spoons", icon: "🍋", correct: true },
+        { text: "3 spoons", icon: "🥄", correct: false },
+        { text: "4 spoons", icon: "🥤", correct: false }
+      ]
+    },
+    {
+      title: "Level 7: Raghu's Water Bottle",
+      question: "Raghu's bottle holds <b>4 glasses</b> of water. Ali's bottle holds <b>2 glasses</b> of water. Whose bottle holds MORE water?",
+      renderVisual: () => `
+        <div style="display:flex; gap:30px; align-items:center; flex-wrap:wrap; justify-content:center;">
+          <div style="background:#dff9fb; padding:10px 16px; border-radius:14px; border:2px solid #22a6b3;">
+            <b>Raghu's Bottle</b><br>🥤🥤🥤🥤 (4 glasses)
+          </div>
+          <div style="background:#f6e58d; padding:10px 16px; border-radius:14px; border:2px solid #f0932b;">
+            <b>Ali's Bottle</b><br>🥤🥤 (2 glasses)
+          </div>
+        </div>
+      `,
+      options: [
+        { text: "Raghu's Bottle (4 glasses)", icon: "🍾", correct: true },
+        { text: "Ali's Bottle (2 glasses)", icon: "🥛", correct: false },
+        { text: "Both hold equal water", icon: "⚖️", correct: false }
+      ]
+    },
+    {
+      title: "Level 8: Grouping & Sharing Wheels!",
+      question: "Ramya saw <b>7 Cars</b> moving on the road. Each car has <b>4 wheels</b>. What is the total number of wheels (7 times 4)?",
+      renderVisual: () => `
+        <div class="group-row">
+          ${Array(7).fill('<div class="group-card" style="font-size:1.2rem;">🚗<br>⚫⚫⚫⚫</div>').join('')}
+        </div>
+      `,
+      options: [
+        { text: "28 wheels", icon: "🛞", correct: true },
+        { text: "11 wheels", icon: "🚗", correct: false },
+        { text: "21 wheels", icon: "🚦", correct: false }
+      ]
+    }
+  ];
+
+  let currentLevel = 0;
+  let score = 0;
+  let canAnswer = true;
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function startGame() {
+    initAudio();
+    playTone('click');
+    currentLevel = 0;
+    score = 0;
+    updateHUD();
+    showScreen('game-screen');
+    loadLevel();
+  }
+
+  function restartGame() {
+    startGame();
+  }
+
+  function updateHUD() {
+    document.getElementById('level-num').textContent = Math.min(currentLevel + 1, levels.length);
+    document.getElementById('score-num').textContent = score;
+    const pct = (currentLevel / levels.length) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }
+
+  function loadLevel() {
+    canAnswer = true;
+    const lvl = levels[currentLevel];
+    document.getElementById('level-title').textContent = lvl.title;
+    document.getElementById('level-question').innerHTML = lvl.question;
+    document.getElementById('visual-stage').innerHTML = lvl.renderVisual();
+    const banner = document.getElementById('feedback-banner');
+    banner.textContent = "Tap the right answer card!";
+    banner.style.background = "#f1f2f6";
+    banner.style.color = "#2d3436";
+
+    // Shuffle options slightly for fun
+    const shuffled = [...lvl.options].sort(() => Math.random() - 0.5);
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+
+    shuffled.forEach(opt => {
+      const btn = document.createElement('div');
+      btn.className = 'option-card';
+      btn.innerHTML = `<div style="font-size:2.2rem;">${opt.icon}</div><div>${opt.text}</div>`;
+      btn.onclick = () => handleAnswer(btn, opt.correct);
+      grid.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(cardEl, isCorrect) {
+    if (!canAnswer) return;
+    const banner = document.getElementById('feedback-banner');
+
+    if (isCorrect) {
+      canAnswer = false;
+      cardEl.classList.add('correct');
+      score += 10;
+      playTone('correct');
+      spawnConfetti(35);
+
+      const praise = compliments[currentLevel % compliments.length];
+      banner.textContent = "🎉 " + praise;
+      banner.style.background = "#d4edda";
+      banner.style.color = "#155724";
+      speakText(praise);
+
+      currentLevel++;
+      updateHUD();
+
+      setTimeout(() => {
+        if (currentLevel < levels.length) {
+          loadLevel();
+        } else {
+          document.getElementById('progress-bar').style.width = '100%';
+          document.getElementById('final-score').textContent = score;
+          playTone('win');
+          spawnConfetti(90);
+          speakText("Congratulations! You completed all levels and became a Math Adventure Champion!");
+          showScreen('end-screen');
+        }
+      }, 2400);
+    } else {
+      cardEl.classList.add('wrong');
+      playTone('wrong');
+      banner.textContent = "Oops! Look closely and try again! 💪";
+      banner.style.background = "#f8d7da";
+      banner.style.color = "#721c24";
+      speakText("Almost! Try again, you can do it!");
+      setTimeout(() => cardEl.classList.remove('wrong'), 500);
+    }
+  }
+
+  function spawnConfetti(count) {
+    const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#6c5ce7', '#ff9ff3', '#54a0ff'];
+    for (let i = 0; i < count; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.left = Math.random() * 100 + 'vw';
+      conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      conf.style.animationDuration = (Math.random() * 1.5 + 1.2) + 's';
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 2800);
+    }
+  }
+</script>
+
+</body>
+</html>
+
